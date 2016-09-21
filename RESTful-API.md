@@ -2,9 +2,9 @@ LincedIn - Server API
 =====================
 API para el server de LincedIn
 
-[Swagger file (yml)](https://gist.github.com/tbert12/0d5e068f928bebfedf9a7937006f6a5c)
+[Swagger file (yml)](https://github.com/juanmanuelbouvier/LincedIn-TallerII-Server/blob/develop/docs/RESTful_API/RESTful_API_doc_swagger.yml)
 
-[ReDoc viewer file](http://rebilly.github.io/ReDoc/?url=https://gist.githubusercontent.com/tbert12/0d5e068f928bebfedf9a7937006f6a5c/raw/d8cd4e9273da347209b703a57e6db9a9567166f6/lincedin_restapi.yml)
+[ReDoc viewer file](http://rebilly.github.io/ReDoc/?url=https://raw.githubusercontent.com/juanmanuelbouvier/LincedIn-TallerII-Server/develop/docs/RESTful_API/RESTful_API_doc_swagger.yml)
 
 **Version** Alpha 0.1
 ### /search
