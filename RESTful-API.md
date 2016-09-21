@@ -43,7 +43,7 @@ API para el server de LincedIn
 | access_token | header | Token de acceso | Yes | string |
 | user_id | header | User id referido al token de acceso | Yes | string |
 | destination_user_id | path | Usuario Destino | Yes | string |
-| action | path | Acción {add|confirm|reject} | Yes | string |
+| action | path | Acción {add/confirm/reject} | Yes | string |
 | body | body | Mensaje de la acción | No | undefined |
 
 **Responses**
