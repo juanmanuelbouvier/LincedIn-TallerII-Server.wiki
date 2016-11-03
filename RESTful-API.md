@@ -6,7 +6,7 @@ API para el server de LincedIn
 
 [ReDoc viewer file](http://rebilly.github.io/ReDoc/?url=https://raw.githubusercontent.com/juanmanuelbouvier/LincedIn-TallerII-Server/develop/docs/RESTful_API/RESTful_API_doc_swagger.yml)
 
-**Version** Alpha 0.1
+**Version** Alpha 0.2
 ### /search
 ---
 ##### ***GET***
@@ -19,7 +19,7 @@ API para el server de LincedIn
 
 | Name | Located in | Description | Required | Type |
 | ---- | ---------- | ----------- | -------- | ---- |
-| body | body | Puesto a dar de alta | No | undefined |
+| search_query | query | Texto a buscar | No | string |
 
 **Responses**
 
@@ -28,12 +28,12 @@ API para el server de LincedIn
 | 200 | Resultados de la búsqueda |
 | 500 | Unexpected error |
 
-### /friends/{action}/{destination_user_id}
+### /friends/{destination_user_id}
 ---
 ##### ***POST***
-**Summary:** Enviar, Aceptar o Rechazar solicitud para formar parte de la red
+**Summary:** Enviar y, en caso de ya existir, solicitud para formar parte de la red.
 
-**Description:** El servidor proveerá un servicio en donde el usuario podrá mandar una solicitud al contacto para que pueda ser parte de su red profesional. El usuario destinatario puede aceptar o rechazar dicha solicitud.
+**Description:** El servidor proveerá un servicio en donde el usuario podrá mandar una solicitud al contacto para que pueda ser parte de su red profesional. El usuario destinatario puede aceptar dicha solicitud.
 
 
 **Parameters**
@@ -43,19 +43,40 @@ API para el server de LincedIn
 | access_token | header | Token de acceso | Yes | string |
 | user_id | header | User id referido al token de acceso | Yes | string |
 | destination_user_id | path | Usuario Destino | Yes | string |
-| action | path | Acción {add/confirm/reject} | Yes | string |
-| body | body | Mensaje de la acción | No | undefined |
 
 **Responses**
 
 | Code | Description |
 | ---- | ----------- |
-| 200 | Solicitud para agregar a la red enviada |
+| 202 | Solicitud para agregar a la red enviada |
+| 204 | Solicitud para agregar a la red aceptada |
 | 400 | Token de acceso invalido |
 | 404 | Usuario destino inexistente |
 | 408 | Usuario ya es parte de la red |
-| 412 | Solicitud no puede ser rechazada o aceptada debido a su inexistencia. |
 | 500 | Unexpected error |
+
+##### ***DELETE***
+**Summary:** Rechazar solicitud para formar parte o eliminar contacto de la red
+
+**Description:** El usuario puede rechazar un solicitud que le ha sido enviada. Tambien, elimina
+
+
+**Parameters**
+
+| Name | Located in | Description | Required | Type |
+| ---- | ---------- | ----------- | -------- | ---- |
+| access_token | header | Token de acceso | Yes | string |
+| user_id | header | User id referido al token de acceso | Yes | string |
+| destination_user_id | path | Usuario Destino | Yes | string |
+
+**Responses**
+
+| Code | Description |
+| ---- | ----------- |
+| 400 | Token de acceso invalido |
+| 404 | Usuario destino inexistente |
+| 408 | Usuario no es parte de la red |
+| 412 | Solicitud no puede ser rechazada debido a su inexistencia. |
 
 ### /chat
 ---
@@ -170,7 +191,7 @@ API para el server de LincedIn
 | 400 | No existe conversacion |
 | 500 | Unexpected error |
 
-### /{user_id}
+### /user/{user_id}
 ---
 ##### ***GET***
 **Summary:** Perfil del usuario indicado
