@@ -227,6 +227,40 @@ API para el server de LincedIn
 | access_token | header | Token de acceso referido al user id | Yes | string |
 | body | body | Informacion a modificar | Yes | undefined |
 
+**Body**
+```javascript
+ {
+    "id" : string,
+    "first_name" : string,
+    "last_name" : string,
+    "description" : string,
+    "email" : string,
+    "date_of_birth" : string datetime,
+    "profile_picture" : string,
+    "skill" : [
+        name_skill,
+        other_name_skill,
+        ...
+    ],
+    "jobs" : [
+        {"date_since" : string,
+       "date_to" : string,
+       "company" : string,
+       "name_position" : string
+        },
+        ...
+    ],
+    "educations" : [
+        {"date_since" : string,
+        "date_to" : string,
+        "school_name" : string,
+        "degree" : string
+        },
+        ...
+    ]
+ }
+```
+
 **Responses**
 
 | Code | Description |
