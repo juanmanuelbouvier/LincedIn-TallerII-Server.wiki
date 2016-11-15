@@ -238,25 +238,28 @@ API para el server de LincedIn
     "date_of_birth" : string datetime,
     "profile_picture" : string,
     "skills" : [
-        {"name" : string,
-         "description : string,
+        {
+         "name" : string,
+         "description" : string,
          "category" : string
         },
         ...
     ],
     "jobs" : [
-        {"date_since" : string,
-       "date_to" : string,
-       "company" : string,
-       "name_position" : string
+        {
+        "date_since" : string,
+        "date_to" : string,
+        "company" : string,
+        "name_position" : string
         },
         ...
     ],
     "educations" : [
-        {"date_since" : string,
-        "date_to" : string,
-        "school_name" : string,
-        "degree" : string
+        {
+         "date_since" : string,
+         "date_to" : string,
+         "school_name" : string,
+         "degree" : string
         },
         ...
     ]
