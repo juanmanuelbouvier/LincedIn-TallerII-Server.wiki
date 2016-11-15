@@ -237,9 +237,11 @@ API para el server de LincedIn
     "email" : string,
     "date_of_birth" : string datetime,
     "profile_picture" : string,
-    "skill" : [
-        name_skill,
-        other_name_skill,
+    "skills" : [
+        {"name" : string,
+         "description : string,
+         "category" : string
+        },
         ...
     ],
     "jobs" : [
