@@ -223,7 +223,7 @@ API para el server de LincedIn
     "description" : string,
     "email" : string,
     "date_of_birth" : string datetime,
-    "profile_picture" : string, //imagen en base 64.
+    "profile_picture" : string, //url to load image in base64
     "skills" : [ 
         {
          "name" : string,
@@ -345,7 +345,7 @@ API para el server de LincedIn
     "description" : string,
     "email" : string,
     "date_of_birth" : string datetime,
-    "profile_picture" : string,
+    "profile_picture" : string, //image en base64, si no está definido no se cambia.
     "skills" : [
         {
          "name" : string,
@@ -415,3 +415,31 @@ API para el server de LincedIn
 ##### ***GET***
 **Summary:** Perfil del usuario correspondiente al token. Igual a /user/{user_id}.
 
+### /img/{id}
+---
+##### ***GET***
+**Summary:** Imagen correspondiente
+
+**Description:** El usuario puede obtener la imagen si tiene el id
+
+**Parameters**
+
+| Name | Located in | Description | Required | Type |
+| ---- | ---------- | ----------- | -------- | ---- |
+| access_token | header | Token de acceso | Yes | string |
+
+**Responses**
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | Imagen |
+| 404 | imagen inexistente |
+| 401 | Token de acceso invalido |
+| 500 | Unexpected error |
+
+**Body**
+```javascript
+ {
+   
+ }
+```
