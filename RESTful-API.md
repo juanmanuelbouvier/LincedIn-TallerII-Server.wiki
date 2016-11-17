@@ -197,6 +197,7 @@ API para el server de LincedIn
 
 **Description:** ** Descripcion **
 
+** **
 
 **Parameters**
 
@@ -212,6 +213,49 @@ API para el server de LincedIn
 | 404 | Usuario inexistente |
 | 401 | Token de acceso invalido |
 | 500 | Unexpected error |
+
+**Body**
+```javascript
+ {
+    "id" : string,
+    "first_name" : string,
+    "last_name" : string,
+    "description" : string,
+    "email" : string,
+    "date_of_birth" : string datetime,
+    "profile_picture" : string, //imagen en base 64.
+    "skills" : [ 
+        {
+         "name" : string,
+         "description" : string,
+         "category" : string
+        },
+        ...
+    ],
+    "jobs" : [
+        {
+        "date_since" : string,
+        "date_to" : string,
+        "company" : string,
+        "position" : {
+                            "name" : string,
+                            "description" : string,
+                            "category" : string
+                          }
+        },
+        ...
+    ],
+    "educations" : [
+        {
+         "date_since" : string,
+         "date_to" : string,
+         "school_name" : string,
+         "degree" : string
+        },
+        ...
+    ]
+ }
+```
 
 ##### ***POST***
 **Summary:** crear usuario
@@ -250,7 +294,11 @@ API para el server de LincedIn
         "date_since" : string,
         "date_to" : string,
         "company" : string,
-        "name_position" : string
+        "position" : {
+                            "name" : string,
+                            "description" : string,
+                            "category" : string
+                          }
         },
         ...
     ],
@@ -311,7 +359,11 @@ API para el server de LincedIn
         "date_since" : string,
         "date_to" : string,
         "company" : string,
-        "name_position" : string
+        "position" : {
+                            "name" : string,
+                            "description" : string,
+                            "category" : string
+                          }
         },
         ...
     ],
@@ -357,3 +409,9 @@ API para el server de LincedIn
 | 404 | Usuario inexistente |
 | 401 | Token de acceso invalido |
 | 500 | Unexpected error |
+
+### /user/me
+---
+##### ***GET***
+**Summary:** Perfil del usuario correspondiente al token. Igual a /user/{user_id}.
+
