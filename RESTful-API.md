@@ -19,6 +19,7 @@ API para el server de LincedIn
 
 | Name | Located in | Description | Required | Type |
 | ---- | ---------- | ----------- | -------- | ---- |
+| access_token | header | Token de acceso | Yes | string |
 | search_query | query | Texto a buscar | No | string |
 
 **Responses**
@@ -26,6 +27,7 @@ API para el server de LincedIn
 | Code | Description |
 | ---- | ----------- |
 | 200 | Resultados de la búsqueda |
+| 401 | Token de acceso invalido |
 | 500 | Unexpected error |
 
 ### /friends/{destination_user_id}
@@ -41,16 +43,15 @@ API para el server de LincedIn
 | Name | Located in | Description | Required | Type |
 | ---- | ---------- | ----------- | -------- | ---- |
 | access_token | header | Token de acceso | Yes | string |
-| user_id | header | User id referido al token de acceso | Yes | string |
 | destination_user_id | path | Usuario Destino | Yes | string |
 
 **Responses**
 
 | Code | Description |
 | ---- | ----------- |
-| 202 | Solicitud para agregar a la red enviada |
-| 204 | Solicitud para agregar a la red aceptada |
-| 400 | Token de acceso invalido |
+| 200 | Solicitud para agregar a la red enviada |
+| 202 | Solicitud para agregar a la red aceptada |
+| 401 | Token de acceso invalido |
 | 404 | Usuario destino inexistente |
 | 408 | Usuario ya es parte de la red |
 | 500 | Unexpected error |
@@ -66,14 +67,13 @@ API para el server de LincedIn
 | Name | Located in | Description | Required | Type |
 | ---- | ---------- | ----------- | -------- | ---- |
 | access_token | header | Token de acceso | Yes | string |
-| user_id | header | User id referido al token de acceso | Yes | string |
 | destination_user_id | path | Usuario Destino | Yes | string |
 
 **Responses**
 
 | Code | Description |
 | ---- | ----------- |
-| 400 | Token de acceso invalido |
+| 401 | Token de acceso invalido |
 | 404 | Usuario destino inexistente |
 | 408 | Usuario no es parte de la red |
 | 412 | Solicitud no puede ser rechazada debido a su inexistencia. |
@@ -91,7 +91,6 @@ API para el server de LincedIn
 | Name | Located in | Description | Required | Type |
 | ---- | ---------- | ----------- | -------- | ---- |
 | access_token | header | Token de acceso | Yes | string |
-| user_id | header | User id referido al token de acceso. | Yes | string |
 | size | query | Cantidad de elementos en la respuesta. | No | integer |
 
 **Responses**
@@ -99,6 +98,7 @@ API para el server de LincedIn
 | Code | Description |
 | ---- | ----------- |
 | 200 | Todas los chats existentes |
+| 401 | Token de acceso invalido |
 | 500 | Unexpected error |
 
 ### /chat/online
@@ -114,13 +114,13 @@ API para el server de LincedIn
 | Name | Located in | Description | Required | Type |
 | ---- | ---------- | ----------- | -------- | ---- |
 | access_token | header | Token de acceso | Yes | string |
-| user_id | header | User id referido al token de acceso. | Yes | string |
 
 **Responses**
 
 | Code | Description |
 | ---- | ----------- |
 | 200 | Todas los usuarios online pertenecientes a la red. |
+| 401 | Token de acceso invalido |
 | 500 | Unexpected error |
 
 ### /chat/{destination_user_id}
@@ -136,7 +136,6 @@ API para el server de LincedIn
 | Name | Located in | Description | Required | Type |
 | ---- | ---------- | ----------- | -------- | ---- |
 | access_token | header | Token de acceso | Yes | string |
-| user_id | header | User id referido al token de acceso. | Yes | string |
 | destination_user_id | path | Usuario destino en la conversación. | Yes | string |
 | size | query | Cantidad de mensajes a cargar del chat. | No | string |
 
@@ -158,7 +157,6 @@ API para el server de LincedIn
 | Name | Located in | Description | Required | Type |
 | ---- | ---------- | ----------- | -------- | ---- |
 | access_token | header | Token de acceso | Yes | string |
-| user_id | header | User id referido al token de acceso. | Yes | string |
 | destination_user_id | path | Usuario destino en la conversación. | Yes | string |
 | body | body | Puesto a dar de alta | No | undefined |
 
@@ -166,7 +164,8 @@ API para el server de LincedIn
 
 | Code | Description |
 | ---- | ----------- |
-| 200 | Mensaje enviado |
+| 201 | Mensaje enviado |
+| 401 | Token de acceso invalido |
 | 500 | Unexpected error |
 
 ##### ***DELETE***
@@ -180,15 +179,15 @@ API para el server de LincedIn
 | Name | Located in | Description | Required | Type |
 | ---- | ---------- | ----------- | -------- | ---- |
 | access_token | header | Token de acceso | Yes | string |
-| user_id | header | User id referido al token de acceso. | Yes | string |
 | destination_user_id | path | Usuario destino en la conversación. | Yes | string |
 
 **Responses**
 
 | Code | Description |
 | ---- | ----------- |
-| 200 | Conversacion eliminada |
-| 400 | No existe conversacion |
+| 204 | Conversacion eliminada |
+| 404 | No existe conversacion |
+| 401 | Token de acceso invalido |
 | 500 | Unexpected error |
 
 ### /user/{user_id}
@@ -203,14 +202,77 @@ API para el server de LincedIn
 
 | Name | Located in | Description | Required | Type |
 | ---- | ---------- | ----------- | -------- | ---- |
-| user_id | path | Usuario id | Yes | string |
+| access_token | header | Token de acceso | Yes | string |
 
 **Responses**
 
 | Code | Description |
 | ---- | ----------- |
 | 200 | Perfil de usuario en cuestion |
-| 400 | Usuario inexistente |
+| 404 | Usuario inexistente |
+| 401 | Token de acceso invalido |
+| 500 | Unexpected error |
+
+##### ***POST***
+**Summary:** crear usuario
+
+**Description:** ** Descripcion **
+
+
+**Parameters**
+
+| Name | Located in | Description | Required | Type |
+| ---- | ---------- | ----------- | -------- | ---- |
+| body | body | Información del usaurio | Yes | undefined |
+
+**Body**
+```javascript
+ {
+    "id" : string, // opcional: Id que uno pretende, si no es valido se asigna otro determinado por el sistema.
+    "first_name" : string,
+    "last_name" : string,
+    "description" : string,
+    "email" : string,
+    "date_of_birth" : string datetime,
+    "profile_picture" : string, //imagen en base 64.
+    "password" : string, //opcional: si no es creada por el sistema.
+    //campos opcionales al momento de la creación
+    "skills" : [ 
+        {
+         "name" : string,
+         "description" : string,
+         "category" : string
+        },
+        ...
+    ],
+    "jobs" : [
+        {
+        "date_since" : string,
+        "date_to" : string,
+        "company" : string,
+        "name_position" : string
+        },
+        ...
+    ],
+    "educations" : [
+        {
+         "date_since" : string,
+         "date_to" : string,
+         "school_name" : string,
+         "degree" : string
+        },
+        ...
+    ]
+ }
+```
+
+**Responses**
+
+| Code | Description |
+| ---- | ----------- |
+| 201 | Usuario dado de alta |
+| 400 | Parametros invalidos |
+| 401 | Token de acceso invalido |
 | 500 | Unexpected error |
 
 ##### ***PUT***
@@ -223,7 +285,6 @@ API para el server de LincedIn
 
 | Name | Located in | Description | Required | Type |
 | ---- | ---------- | ----------- | -------- | ---- |
-| user_id | path | Usuario id | Yes | string |
 | access_token | header | Token de acceso referido al user id | Yes | string |
 | body | body | Informacion a modificar | Yes | undefined |
 
@@ -272,6 +333,8 @@ API para el server de LincedIn
 | ---- | ----------- |
 | 200 | Perfil modificado. |
 | 400 | Parametros invalidos |
+| 404 | Usuario inexistente |
+| 401 | Token de acceso invalido |
 | 500 | Unexpected error |
 
 ##### ***DELETE***
@@ -284,11 +347,13 @@ API para el server de LincedIn
 
 | Name | Located in | Description | Required | Type |
 | ---- | ---------- | ----------- | -------- | ---- |
-| user_id | path | Usuario id | Yes | string |
+| access_token | header | Token de acceso | Yes | string |
 
 **Responses**
 
 | Code | Description |
 | ---- | ----------- |
-| 200 | Perfil eliminado |
+| 204 | Perfil eliminado |
+| 404 | Usuario inexistente |
+| 401 | Token de acceso invalido |
 | 500 | Unexpected error |
