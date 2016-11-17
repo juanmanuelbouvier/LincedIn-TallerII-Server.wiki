@@ -19,7 +19,7 @@ API para el server de LincedIn
 
 | Name | Located in | Description | Required | Type |
 | ---- | ---------- | ----------- | -------- | ---- |
-| access_token | header | Token de acceso | Yes | string |
+| Authorization | header | Token de acceso | Yes | string |
 | search_query | query | Texto a buscar | No | string |
 
 **Responses**
@@ -42,7 +42,7 @@ API para el server de LincedIn
 
 | Name | Located in | Description | Required | Type |
 | ---- | ---------- | ----------- | -------- | ---- |
-| access_token | header | Token de acceso | Yes | string |
+| Authorization | header | Token de acceso | Yes | string |
 | destination_user_id | path | Usuario Destino | Yes | string |
 
 **Responses**
@@ -66,7 +66,7 @@ API para el server de LincedIn
 
 | Name | Located in | Description | Required | Type |
 | ---- | ---------- | ----------- | -------- | ---- |
-| access_token | header | Token de acceso | Yes | string |
+| Authorization | header | Token de acceso | Yes | string |
 | destination_user_id | path | Usuario Destino | Yes | string |
 
 **Responses**
@@ -90,7 +90,7 @@ API para el server de LincedIn
 
 | Name | Located in | Description | Required | Type |
 | ---- | ---------- | ----------- | -------- | ---- |
-| access_token | header | Token de acceso | Yes | string |
+| Authorization | header | Token de acceso | Yes | string |
 | size | query | Cantidad de elementos en la respuesta. | No | integer |
 
 **Responses**
@@ -113,7 +113,7 @@ API para el server de LincedIn
 
 | Name | Located in | Description | Required | Type |
 | ---- | ---------- | ----------- | -------- | ---- |
-| access_token | header | Token de acceso | Yes | string |
+| Authorization | header | Token de acceso | Yes | string |
 
 **Responses**
 
@@ -135,7 +135,7 @@ API para el server de LincedIn
 
 | Name | Located in | Description | Required | Type |
 | ---- | ---------- | ----------- | -------- | ---- |
-| access_token | header | Token de acceso | Yes | string |
+| Authorization | header | Token de acceso | Yes | string |
 | destination_user_id | path | Usuario destino en la conversación. | Yes | string |
 | size | query | Cantidad de mensajes a cargar del chat. | No | string |
 
@@ -156,7 +156,7 @@ API para el server de LincedIn
 
 | Name | Located in | Description | Required | Type |
 | ---- | ---------- | ----------- | -------- | ---- |
-| access_token | header | Token de acceso | Yes | string |
+| Authorization | header | Token de acceso | Yes | string |
 | destination_user_id | path | Usuario destino en la conversación. | Yes | string |
 | body | body | Puesto a dar de alta | No | undefined |
 
@@ -178,7 +178,7 @@ API para el server de LincedIn
 
 | Name | Located in | Description | Required | Type |
 | ---- | ---------- | ----------- | -------- | ---- |
-| access_token | header | Token de acceso | Yes | string |
+| Authorization | header | Token de acceso | Yes | string |
 | destination_user_id | path | Usuario destino en la conversación. | Yes | string |
 
 **Responses**
@@ -203,7 +203,7 @@ API para el server de LincedIn
 
 | Name | Located in | Description | Required | Type |
 | ---- | ---------- | ----------- | -------- | ---- |
-| access_token | header | Token de acceso | Yes | string |
+| Authorization | header | Token de acceso | Yes | string |
 
 **Responses**
 
@@ -333,7 +333,7 @@ API para el server de LincedIn
 
 | Name | Located in | Description | Required | Type |
 | ---- | ---------- | ----------- | -------- | ---- |
-| access_token | header | Token de acceso referido al user id | Yes | string |
+| Authorization | header | Token de acceso referido al user id | Yes | string |
 | body | body | Informacion a modificar | Yes | undefined |
 
 **Body**
@@ -399,7 +399,7 @@ API para el server de LincedIn
 
 | Name | Located in | Description | Required | Type |
 | ---- | ---------- | ----------- | -------- | ---- |
-| access_token | header | Token de acceso | Yes | string |
+| Authorization | header | Token de acceso | Yes | string |
 
 **Responses**
 
@@ -426,7 +426,7 @@ API para el server de LincedIn
 
 | Name | Located in | Description | Required | Type |
 | ---- | ---------- | ----------- | -------- | ---- |
-| access_token | header | Token de acceso | Yes | string |
+| Authorization | header | Token de acceso | Yes | string |
 
 **Responses**
 
