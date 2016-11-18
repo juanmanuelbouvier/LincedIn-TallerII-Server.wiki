@@ -166,6 +166,7 @@ API para el server de LincedIn
 | ---- | ----------- |
 | 201 | Mensaje enviado |
 | 401 | Token de acceso invalido |
+| 404 | Incumplimiento de las condiciones |
 | 500 | Unexpected error |
 
 ##### ***DELETE***
