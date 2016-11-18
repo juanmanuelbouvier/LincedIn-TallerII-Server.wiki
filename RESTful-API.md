@@ -73,6 +73,7 @@ API para el server de LincedIn
 
 | Code | Description |
 | ---- | ----------- |
+| 204 | Usuario eliminado de la red |
 | 401 | Token de acceso invalido |
 | 404 | Usuario destino inexistente |
 | 408 | Usuario no es parte de la red |
