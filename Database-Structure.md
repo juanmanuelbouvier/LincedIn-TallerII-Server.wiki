@@ -138,7 +138,7 @@ Note: The "messages" array is sorted by message timestamp.
 				“description” : string,
 				“timestamp” : integer 
 			}
-		]
+		],
 		“total” : n
 	}
 ```
@@ -151,13 +151,13 @@ Note: The "messages" array is sorted by message timestamp.
 	`user_id : string`
 - value:
 ```javascript
-	{	
+{	
 		“skills” : [
 			skill1,
 			skill2,
 			…
 			skilln
-	]
+	],
 	“total” : n
 }
 ```
@@ -174,24 +174,23 @@ Note: The "messages" array is sorted by message timestamp.
 - value:
 ```javascript
 {
-	"users" : {
-		"user_id" : {
-			"time_stamp" : string
-			"geolocalization" : {
-				"latitude" : float
-				"longitude" : float
-			}
-		},
-		...
-		"user_id" : {
-			"time_stamp" : string
-			"geolocalization" : {
-				"latitude" : float
-				"longitude" : float
-			}
-		},
-	}
+	"user_id" : {
+		"time_stamp" : string
+		"geolocalization" : {
+			"latitude" : float
+			"longitude" : float
+		}
+	},
+	...
+	"user_id" : {
+		"time_stamp" : string
+		"geolocalization" : {
+			"latitude" : float
+			"longitude" : float
+		}
+	},
 }
+
 ```
 
 </b>Note: **geo_index** is a key composed by latitude and longitude with a presicion who is defined in the model. 
