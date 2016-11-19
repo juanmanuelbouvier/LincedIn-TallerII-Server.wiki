@@ -13,7 +13,6 @@
 			…,
 			idn
 		],
-		“count”: n
 	}
 ```
 
@@ -41,28 +40,30 @@
 ```javascript
 	{	
 		“participants” : [
-			user_id1,
-			user_id2,
+			"user_id1",
+			"user_id2",
 			…,
-			user_idn
+			"user_idn"
 		],
 		“messages”: [
 			{
-				“user_id” : string,
-				“user_name”: string, 
+				"user_id" : string,
 				“message” : string,
 				“timestamp” : int,	
 			},
 			{
-				“user_id” : string,
-				“user_name”: string, 
+				"user_id" : string,
 				“message” : string,
 				“timestamp” : int,
 			},
+			{
+				"user_id" : string,
+				“message” : string,
+				“timestamp” : int,	
+			},
 			...
 			{
-				“user_id” : string,
-				“user_name”: string, 
+				"user_id" : string,
 				“message” : string,
 				“timestamp” : int,
 			}
@@ -70,7 +71,7 @@
 		“total”: n
 	}
 ```
-
+Note: The "messages" array is sorted by message timestamp.
 
 
 
@@ -81,31 +82,39 @@
 - value:
 ```javascript
 	{	
-		“name” : string,
-		“surname” : string,
+		“first_name” : string,
+		“last_name” : string,
+		"description" : string,
 		“password” : string | encrypt
 		“register_timestamp” : integer,
 		“last_edit_timestamp” : integer,
-		“mail” : string,
+		“email” : string,
 		“date_of_birth”: string,
-		“current_job” : {
-			“from_year” : string,
-			“company” : string,
-			“position” : string,
-		},
-		“past_jobs” : [
+		“skills_names” : [
+			name of skill : string,
+			name of other skill : string
+		],
+		“jobs” : [
 			{
-				“from_year” : string,
+				“date_since” : string,
+				“date_to” : string (not required),
 				“company” : string,
-				“position” : string,
+				“name_position” : string,
 			}
 		],
 		“education” : [
 			{
 				“start_date” : string,
-				“end_date” : string,
+				“end_date” : string (not required),
 				“school_name” : string,
 				“degree” : string,
+			}
+		],
+		“recommendations_received” : [
+			{
+				“recommender” : string,
+				“text” : string,
+				“timestamp” : integer 
 			}
 		]
 	}
@@ -153,6 +162,44 @@
 }
 ```
 
+### User_Geolocalization
+- key:
+	`user_id : string`
+- value:
+	`geo_index : string`
+
+### Geolocalization
+- key:
+	`geo_index : string`
+- value:
+```javascript
+{
+	"users" : {
+		"user_id" : {
+			"time_stamp" : string
+			"geolocalization" : {
+				"latitude" : float
+				"longitude" : float
+			}
+		},
+		...
+		"user_id" : {
+			"time_stamp" : string
+			"geolocalization" : {
+				"latitude" : float
+				"longitude" : float
+			}
+		},
+	}
+}
+```
+
+</b>Note: **geo_index** is a key composed by latitude and longitude with a presicion who is defined in the model. 
+This allows them to behave like buckets that are at a constant haversine distance.
+
+Por ejemplo:
+*lat: -25.2967829, lon: -57.5946782 === precision : 3 ===> geo_index = "-25.298-57.595"*
+
 
 ###Activity
 - key: 
@@ -173,4 +220,5 @@
 	`key_name : string`
 - value: 	
 	`value : string`
+
 
