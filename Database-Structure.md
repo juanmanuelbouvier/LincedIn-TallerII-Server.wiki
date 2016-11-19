@@ -197,7 +197,7 @@ Note: The "messages" array is sorted by message timestamp.
 </b>Note: **geo_index** is a key composed by latitude and longitude with a presicion who is defined in the model. 
 This allows them to behave like buckets that are at a constant haversine distance.
 
-Por ejemplo:
+example:
 *lat: -25.2967829, lon: -57.5946782 === precision : 3 ===> geo_index = "-25.298-57.595"*
 
 
