@@ -512,7 +512,7 @@ API para el server de LincedIn
  }
 ```
 
-##### ***POST***
+##### ***DELETE***
 **Summary:** Recomendar a un usuario.
 
 **Description:** El sistema permite recomendar a un usuario.
