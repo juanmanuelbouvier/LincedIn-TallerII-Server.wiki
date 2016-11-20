@@ -464,7 +464,7 @@ API para el server de LincedIn
 ##### ***POST***
 **Summary:** Recomendar a un usuario.
 
-**Description:** El sistema permite recomendar a un usuario.
+**Description:** Se genera una recomendación con una descripcion.
 
 | Name | Located in | Description | Required | Type |
 | ---- | ---------- | ----------- | -------- | ---- |
@@ -474,9 +474,11 @@ API para el server de LincedIn
 
 | Code | Description |
 | ---- | ----------- |
-| 200 | Recomendacion |
-| 404 | Usuario Inexistente |
+| 200 | ---- |
 | 401 | Token Invalido |
+| 402 | Parametros invalidos |
+| 404 | Usuario Inexistente |
+| 408 | Recomendacion ya fue realizada |
 | 500 | Unexpected error |
 
 **Body**
@@ -486,7 +488,7 @@ API para el server de LincedIn
  }
 ```
 
-##### ***POST***
+##### ***DELETE***
 **Summary:** Eliminar recomendacion.
 
 **Description:** Eliminar recomendacion anteriormente realizada.
@@ -499,23 +501,54 @@ API para el server de LincedIn
 
 | Code | Description |
 | ---- | ----------- |
-| 200 | Recomendacion |
-| 404 | Usuario Inexistente |
+| 200 | ---- |
 | 401 | Token Invalido |
-| 408 | Recomendacion ya fue realizada |
+| 404 | Usuario Inexistente |
+| 410 | Recomendacion no fue realizada |
 | 500 | Unexpected error |
 
-**Body**
-```javascript
- {
-      "description" : string
- }
-```
 
-##### ***DELETE***
-**Summary:** Recomendar a un usuario.
+### /geolocalization/{user_id}
+---
+##### ***GET***
+**Summary:** Obtener ubicacion de un usuario
 
-**Description:** El sistema permite recomendar a un usuario.
+**Description:** Listar todas las recomendaciones de un usuario
+
+**Responses**
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | Recomendaciones |
+| 404 | Usuario Inexistente |
+| 500 | Unexpected error |
+
+### /geolocalization*?range=..&latitude..&longitude*
+---
+##### ***GET***
+**Summary:** Obtener ubicación de usuarios cercanos
+
+**Description:** A partir de una ubicación y un rango se obtienen los usuarios dentro del mismo
+
+| Name | Located in | Description | Required | Type |
+| ---- | ---------- | ----------- | -------- | ---- |
+| range | query | Rango de busqueda | Yes | string |
+| latitude | query | Latitud | Yes | string |
+| longitude | query | Longitud | Yes | string |
+
+**Responses**
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | Usuarios cercanos |
+| 404 | Parametros invalidos |
+| 500 | Unexpected error |
+
+---
+##### ***POST***
+**Summary:** Subir ubicacion al sistema.
+
+**Description:** Registrar ubicacion de un usuario
 
 | Name | Located in | Description | Required | Type |
 | ---- | ---------- | ----------- | -------- | ---- |
@@ -526,7 +559,14 @@ API para el server de LincedIn
 | Code | Description |
 | ---- | ----------- |
 | 200 | Recomendacion |
-| 404 | Usuario Inexistente |
 | 401 | Token Invalido |
-| 410 | Recomendacion no fue realizada |
+| 404 | Parametros invalidos |
 | 500 | Unexpected error |
+
+**Body**
+```javascript
+ {
+      "latitude" : string | float,
+      "longitude" : string | float,
+ }
+```
