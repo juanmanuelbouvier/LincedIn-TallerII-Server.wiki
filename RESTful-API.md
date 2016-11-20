@@ -445,3 +445,88 @@ API para el server de LincedIn
    
  }
 ```
+
+### /recommendation/{user_id}
+---
+##### ***GET***
+**Summary:** Obtener recomendaciones de usuario
+
+**Description:** Listar todas las recomendaciones de un usuario
+
+**Responses**
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | Recomendaciones |
+| 404 | Usuario Inexistente |
+| 500 | Unexpected error |
+
+##### ***POST***
+**Summary:** Recomendar a un usuario.
+
+**Description:** El sistema permite recomendar a un usuario.
+
+| Name | Located in | Description | Required | Type |
+| ---- | ---------- | ----------- | -------- | ---- |
+| Authorization | header | Token de acceso | Yes | string |
+
+**Responses**
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | Recomendacion |
+| 404 | Usuario Inexistente |
+| 401 | Token Invalido |
+| 500 | Unexpected error |
+
+**Body**
+```javascript
+ {
+      "description" : string
+ }
+```
+
+##### ***POST***
+**Summary:** Eliminar recomendacion.
+
+**Description:** Eliminar recomendacion anteriormente realizada.
+
+| Name | Located in | Description | Required | Type |
+| ---- | ---------- | ----------- | -------- | ---- |
+| Authorization | header | Token de acceso | Yes | string |
+
+**Responses**
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | Recomendacion |
+| 404 | Usuario Inexistente |
+| 401 | Token Invalido |
+| 408 | Recomendacion ya fue realizada |
+| 500 | Unexpected error |
+
+**Body**
+```javascript
+ {
+      "description" : string
+ }
+```
+
+##### ***POST***
+**Summary:** Recomendar a un usuario.
+
+**Description:** El sistema permite recomendar a un usuario.
+
+| Name | Located in | Description | Required | Type |
+| ---- | ---------- | ----------- | -------- | ---- |
+| Authorization | header | Token de acceso | Yes | string |
+
+**Responses**
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | Recomendacion |
+| 404 | Usuario Inexistente |
+| 401 | Token Invalido |
+| 410 | Recomendacion no fue realizada |
+| 500 | Unexpected error |
