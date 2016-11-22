@@ -192,6 +192,71 @@ API para el server de LincedIn
 | 401 | Token de acceso invalido |
 | 500 | Unexpected error |
 
+### /user
+---
+##### ***POST***
+**Summary:** crear usuario
+
+**Parameters**
+
+| Name | Located in | Description | Required | Type |
+| ---- | ---------- | ----------- | -------- | ---- |
+| body | body | Información del usaurio | Yes | undefined |
+
+**Body**
+```javascript
+ {
+    "id" : string, // opcional: Id que uno pretende, si no es valido se asigna otro determinado por el sistema.
+    "first_name" : string,
+    "last_name" : string,
+    "description" : string,
+    "email" : string,
+    "date_of_birth" : string datetime,
+    "profile_picture" : string, //imagen en base 64.
+    "password" : string, //opcional: si no es creada por el sistema.
+    
+    //campos opcionales al momento de la creación
+    "skills" : [ 
+        {
+         "name" : string,
+         "description" : string,
+         "category" : string
+        },
+        ...
+    ],
+    "jobs" : [
+        {
+        "date_since" : string,
+        "date_to" : string,
+        "company" : string,
+        "position" : {
+                      "name" : string,
+                      "description" : string,
+                      "category" : string
+                     }
+        },
+        ...
+    ],
+    "educations" : [
+        {
+         "date_since" : string,
+         "date_to" : string,
+         "school_name" : string,
+         "degree" : string
+        },
+        ...
+    ]
+ }
+```
+
+**Responses**
+
+| Code | Description |
+| ---- | ----------- |
+| 201 | Usuario dado de alta |
+| 400 | Parametros invalidos |
+| 500 | Unexpected error |
+
 ### /user/{user_id}
 ---
 ##### ***GET***
@@ -258,73 +323,6 @@ API para el server de LincedIn
     ]
  }
 ```
-
-##### ***POST***
-**Summary:** crear usuario
-
-**Description:** ** Descripcion **
-
-
-**Parameters**
-
-| Name | Located in | Description | Required | Type |
-| ---- | ---------- | ----------- | -------- | ---- |
-| body | body | Información del usaurio | Yes | undefined |
-
-**Body**
-```javascript
- {
-    "id" : string, // opcional: Id que uno pretende, si no es valido se asigna otro determinado por el sistema.
-    "first_name" : string,
-    "last_name" : string,
-    "description" : string,
-    "email" : string,
-    "date_of_birth" : string datetime,
-    "profile_picture" : string, //imagen en base 64.
-    "password" : string, //opcional: si no es creada por el sistema.
-    //campos opcionales al momento de la creación
-    "skills" : [ 
-        {
-         "name" : string,
-         "description" : string,
-         "category" : string
-        },
-        ...
-    ],
-    "jobs" : [
-        {
-        "date_since" : string,
-        "date_to" : string,
-        "company" : string,
-        "position" : {
-                            "name" : string,
-                            "description" : string,
-                            "category" : string
-                          }
-        },
-        ...
-    ],
-    "educations" : [
-        {
-         "date_since" : string,
-         "date_to" : string,
-         "school_name" : string,
-         "degree" : string
-        },
-        ...
-    ]
- }
-```
-
-**Responses**
-
-| Code | Description |
-| ---- | ----------- |
-| 201 | Usuario dado de alta |
-| 400 | Parametros invalidos |
-| 401 | Token de acceso invalido |
-| 500 | Unexpected error |
-
 ##### ***PUT***
 **Summary:** Modificar perfil
 
