@@ -20,7 +20,10 @@ API para el server de LincedIn
 | Name | Located in | Description | Required | Type |
 | ---- | ---------- | ----------- | -------- | ---- |
 | Authorization | header | Token de acceso | Yes | string |
-| search_query | query | Texto a buscar | No | string |
+| text | query | Texto a buscar | No | string |
+| skill | query | Skills | No | array.string |
+| geo | query | Latitud, Longitud para buscar cercanos | No | string |
+
 
 **Responses**
 
