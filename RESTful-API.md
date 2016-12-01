@@ -12,14 +12,13 @@ API para el server de LincedIn
 ##### ***GET***
 **Summary:** Busqueda de personas
 
-**Description:** Se podrá realizar una búsqueda sobre los profesionales que posee el sistema y ver la información asociada. Esta búsqueda puede ser parametrizable, se puede realizar una búsqueda por palabras claves, skills, un cierto rango de distancia a partir de la geolocalización actual del usuario. Además se podrá ordenar, por fecha, alfabeticamente y por popularidad.
+**Description:** Se podrá realizar una búsqueda sobre los profesionales que posee el sistema y ver la información asociada. Esta búsqueda puede ser parametrizable, se puede realizar una búsqueda por palabras claves, skills y un cierto rango de distancia a partir de la geolocalización actual del usuario. Además se podrá ordenar, por fecha, alfabéticamente y por popularidad.
 
 
 **Parameters**
 
 | Name | Located in | Description | Required | Type |
 | ---- | ---------- | ----------- | -------- | ---- |
-| Authorization | header | Token de acceso | Yes | string |
 | text | query | Texto a buscar | No | string |
 | skill | query | Skills | No | array.string |
 | geo | query | Latitud, Longitud para buscar cercanos | No | string |
@@ -30,8 +29,21 @@ API para el server de LincedIn
 | Code | Description |
 | ---- | ----------- |
 | 200 | Resultados de la búsqueda |
-| 401 | Token de acceso invalido |
 | 500 | Unexpected error |
+
+**Body (resultado de la búsqueda)**
+Retorna un json con usuarios que machean en la búsqueda.
+
+```javascript
+ {
+    "users_found" : [
+          "UserID1",
+          "UserID2",
+          "UserID3",
+          ...
+    ]
+ }
+```
 
 ### /friends/{destination_user_id}
 ---
@@ -82,6 +94,80 @@ API para el server de LincedIn
 | 408 | Usuario no es parte de la red |
 | 412 | Solicitud no puede ser rechazada debido a su inexistencia. |
 
+### /friends
+---
+##### ***GET***
+**Summary:** Solicitar todos los usuarios que forman parte de la red (amigos).
+
+**Description:** El servidor proveerá un listado de usuarios los cuales formen parte de la red de amigos del usuario correspondiente al token de acceso (solo usuarios que aceptaron la solicitud).
+
+**Parameters**
+
+| Name | Located in | Description | Required | Type |
+| ---- | ---------- | ----------- | -------- | ---- |
+| Authorization | header | Token de acceso | Yes | string |
+
+**Responses**
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | Listado de usuarios que forman parte de la red |
+| 401 | Token de acceso invalido |
+| 500 | Unexpected error |
+
+*Body*
+```javascript
+ {
+    "friends" : [
+          "UserID1",
+          "UserID2",
+          "UserID3",
+          ...
+    ],
+    "metadata" : {
+          "total": int, //cantidad de usuarios amigos
+          "version": string // versión de la api
+    }
+ }
+```
+
+### /friends/pending
+---
+##### ***GET***
+**Summary:** Solicitar todos los usuarios pendientes para formar parte de la red (amigos).
+
+**Description:** El servidor proveerá un listado de usuarios que estén pendientes para formar parte de la red, ya sea por que no aceptaron la solicitud o por que el usuario que solicita el recurso no acepto la solicitud.
+
+**Parameters**
+
+| Name | Located in | Description | Required | Type |
+| ---- | ---------- | ----------- | -------- | ---- |
+| Authorization | header | Token de acceso | Yes | string |
+
+**Responses**
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | Listado de usuarios pendientes |
+| 401 | Token de acceso invalido |
+| 500 | Unexpected error |
+
+*Body*
+```javascript
+ {
+    "friends" : [
+          "UserID1",
+          "UserID2",
+          "UserID3",
+          ...
+    ],
+    "metadata" : {
+          "total": int, //cantidad de usuarios amigos
+          "version": string // versión de la api
+    }
+ }
+```
+
 ### /chat
 ---
 ##### ***GET***
@@ -89,13 +175,11 @@ API para el server de LincedIn
 
 **Description:** Posibilidad de acceder a todas las conversaciones realizadas.
 
-
 **Parameters**
 
 | Name | Located in | Description | Required | Type |
 | ---- | ---------- | ----------- | -------- | ---- |
 | Authorization | header | Token de acceso | Yes | string |
-| size | query | Cantidad de elementos en la respuesta. | No | integer |
 
 **Responses**
 
@@ -104,6 +188,28 @@ API para el server de LincedIn
 | 200 | Todas los chats existentes |
 | 401 | Token de acceso invalido |
 | 500 | Unexpected error |
+
+*Body*
+```javascript
+ {
+    "chats" : [
+          {
+            "chat_id" : string,
+            "participants" : [UserID1, UserID2, ....],
+            "last_message" : {
+                                "message": string,
+                                "user_id": string,
+                                "timestamp": int
+                             } 
+          },
+          ...
+    ],
+    "metadata" : {
+          "total": int, //cantidad de usuarios amigos
+          "version": string // versión de la api
+    }
+ }
+```
 
 ### /chat/online
 ---
@@ -127,34 +233,62 @@ API para el server de LincedIn
 | 401 | Token de acceso invalido |
 | 500 | Unexpected error |
 
-### /chat/{destination_user_id}
+*Body*
+```javascript
+ {
+    "friends_online" : [
+          UserId1,
+          UserId2,
+          ...
+    ],
+    "metadata" : {
+          "total": int, //cantidad de usuarios amigos
+          "version": string // versión de la api
+    }
+ }
+```
+
+### /chat/{chat_id}
 ---
 ##### ***GET***
 **Summary:** Obtener conversación
 
-**Description:** **inserte simple descripcion aqui**, el orden es cronologico desde desde el mas nuevo al mas antiguo
-
+**Description:** Obtener el listado de mensajes correspondientes al chat, el orden es cronológico desde desde el mas nuevo al mas antiguo.
 
 **Parameters**
 
 | Name | Located in | Description | Required | Type |
 | ---- | ---------- | ----------- | -------- | ---- |
 | Authorization | header | Token de acceso | Yes | string |
-| destination_user_id | path | Usuario destino en la conversación. | Yes | string |
-| size | query | Cantidad de mensajes a cargar del chat. | No | string |
+| chat_id | path | Identificador del chat. | Yes | string |
 
 **Responses**
 
 | Code | Description |
 | ---- | ----------- |
-| 200 | Conversacion con user_id |
+| 200 | Conversación |
+| 404 | Conversación no existente |
 | 500 | Unexpected error |
+
+*Body*
+```javascript
+ {
+    "participants" : [ UserID1,UserID2, ...],
+    "messages" : [
+                     {
+                       "message": string,
+                       "user_id": string
+                       "timestamp": int
+                     },
+                     ...
+                 ]
+ }
+```
 
 ##### ***POST***
 **Summary:** Enviar mensaje
 
-**Description:** **inserte simple descripcion aqui**
-
+**Description:** Enviar un mensaje en una conversación.
 
 **Parameters**
 
@@ -162,7 +296,14 @@ API para el server de LincedIn
 | ---- | ---------- | ----------- | -------- | ---- |
 | Authorization | header | Token de acceso | Yes | string |
 | destination_user_id | path | Usuario destino en la conversación. | Yes | string |
-| body | body | Puesto a dar de alta | No | undefined |
+| body | body | mensaje a enviar | No | undefined |
+
+*Body*
+```javascript
+ {
+    "message" : string 
+ }
+```
 
 **Responses**
 
@@ -170,28 +311,27 @@ API para el server de LincedIn
 | ---- | ----------- |
 | 201 | Mensaje enviado |
 | 401 | Token de acceso invalido |
-| 404 | Incumplimiento de las condiciones |
+| 400 | Incumplimiento de las condiciones |
 | 500 | Unexpected error |
 
 ##### ***DELETE***
-**Summary:** Eliminar conversacion
+**Summary:** Eliminar conversación
 
-**Description:** Se permite eliminar conversacion con usuario.
-
+**Description:** Se permite eliminar conversación con usuario/s.
 
 **Parameters**
 
 | Name | Located in | Description | Required | Type |
 | ---- | ---------- | ----------- | -------- | ---- |
 | Authorization | header | Token de acceso | Yes | string |
-| destination_user_id | path | Usuario destino en la conversación. | Yes | string |
+| chat_id | path | Id de la conversación. | Yes | string |
 
 **Responses**
 
 | Code | Description |
 | ---- | ----------- |
-| 204 | Conversacion eliminada |
-| 404 | No existe conversacion |
+| 204 | Conversación eliminada |
+| 404 | No existe conversación |
 | 401 | Token de acceso invalido |
 | 500 | Unexpected error |
 
@@ -204,7 +344,7 @@ API para el server de LincedIn
 
 | Name | Located in | Description | Required | Type |
 | ---- | ---------- | ----------- | -------- | ---- |
-| body | body | Información del usaurio | Yes | undefined |
+| body | body | Información del usuario | Yes | undefined |
 
 **Body**
 ```javascript
@@ -397,7 +537,6 @@ API para el server de LincedIn
 
 **Description:** El usuario tiene el derecho de eliminarse de la plataforma
 
-
 **Parameters**
 
 | Name | Located in | Description | Required | Type |
@@ -443,7 +582,9 @@ API para el server de LincedIn
 **Body**
 ```javascript
  {
-   
+   "info" : string, //ej: "data:image/jpeg;base64"
+   "name" : string, 
+   "content" : string, //base64 de la imagen
  }
 ```
 
@@ -461,6 +602,14 @@ API para el server de LincedIn
 | 200 | Recomendaciones |
 | 404 | Usuario Inexistente |
 | 500 | Unexpected error |
+
+*Body*
+```javascript
+ {
+    "recommendations_sent" : [UserId1,UserId2,...],
+    "recommendations_received" : [UserId1,UserId2,...],
+ }
+```
 
 ##### ***POST***
 **Summary:** Recomendar a un usuario.
@@ -481,13 +630,6 @@ API para el server de LincedIn
 | 404 | Usuario Inexistente |
 | 408 | Recomendacion ya fue realizada |
 | 500 | Unexpected error |
-
-**Body**
-```javascript
- {
-      "description" : string
- }
-```
 
 ##### ***DELETE***
 **Summary:** Eliminar recomendacion.
@@ -524,6 +666,14 @@ API para el server de LincedIn
 | 404 | Usuario Inexistente |
 | 500 | Unexpected error |
 
+*Body*
+```javascript
+ {
+    "latitude" : string,
+    "longitude" : string,
+    "timestamp" : int 
+ }
+
 ### /geolocalization*?range=..&latitude..&longitude*
 ---
 ##### ***GET***
@@ -545,6 +695,19 @@ API para el server de LincedIn
 | 404 | Parametros invalidos |
 | 500 | Unexpected error |
 
+*Body*
+```javascript
+ {
+   "UserID1" : {
+                  "latitude" : string,
+                  "longitude" : string,
+                  "timestamp" : int,
+                  "distance" : double
+               }
+  ...
+ }
+```
+
 ---
 ##### ***POST***
 **Summary:** Subir ubicacion al sistema.
@@ -555,6 +718,14 @@ API para el server de LincedIn
 | ---- | ---------- | ----------- | -------- | ---- |
 | Authorization | header | Token de acceso | Yes | string |
 
+*Body*
+```javascript
+ {
+    "latitude" : string,
+    "longitude" : string
+ }
+```
+
 **Responses**
 
 | Code | Description |
@@ -563,11 +734,3 @@ API para el server de LincedIn
 | 401 | Token Invalido |
 | 404 | Parametros invalidos |
 | 500 | Unexpected error |
-
-**Body**
-```javascript
- {
-      "latitude" : string | float,
-      "longitude" : string | float,
- }
-```
