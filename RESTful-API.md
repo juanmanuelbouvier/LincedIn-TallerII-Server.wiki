@@ -124,6 +124,12 @@ Retorna un json con usuarios que machean en la búsqueda.
           "UserID3",
           ...
     ],
+    "online" : [
+          "UserID1",
+          "UserID2",
+          "UserID3",
+          ...
+    ],
     "metadata" : {
           "total": int, //cantidad de usuarios amigos
           "version": string // versión de la api
